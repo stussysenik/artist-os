@@ -12,9 +12,16 @@ Lo-fi e-ink device server for distraction-free computing.
     └─────────────────────────────────────────┘
 ```
 
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/senik/v0-artist-os-reimagined)
+[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/odzsuorYOJQ)
+
 ## Overview
 
 Artist-OS is a spec-driven, TDD-based project building toward a hackable, right-to-repair e-ink device with custom firmware. The project targets creative professionals (industrial designers, knowledge workers, filmmakers) seeking distraction-free computing.
+
+This monorepo contains:
+- **Frontend**: Next.js web prototype (auto-synced with v0.app/Vercel)
+- **Backend**: Python FastAPI server with e-ink rendering pipeline
 
 ### Philosophy
 
@@ -27,75 +34,71 @@ Artist-OS is a spec-driven, TDD-based project building toward a hackable, right-
 
 ```
 artist-os/
-├── spec/                    # Specifications and design docs
-│   ├── use-cases.md         # User stories and use cases
-│   ├── ui-principles.md     # UI/UX design principles
-│   ├── hardware-requirements.md
-│   └── sync-protocol.md     # Local-first sync protocol
-├── src/artist_os/           # Python server (Phase 1)
-│   ├── main.py              # FastAPI application
-│   ├── config.py            # Configuration management
-│   ├── routers/             # API endpoints
-│   │   ├── render.py        # Rendering endpoints
-│   │   ├── documents.py     # Document management
-│   │   ├── kanban.py        # Kanban board API
-│   │   └── sync.py          # Sync protocol
-│   └── rendering/           # Image rendering pipeline
-│       ├── dither.py        # Dithering algorithms
-│       ├── pdf.py           # PDF rendering
-│       ├── epub.py          # EPUB rendering
-│       ├── text.py          # Text rendering
-│       └── kanban.py        # Kanban board rendering
-├── tests/                   # Test suite
-│   ├── unit/                # Pure logic tests
-│   └── integration/         # API integration tests
-├── notes/                   # Development notes
-│   └── ux-friction.md       # UX friction tracking
-└── docs/                    # Documentation
+├── app/                    # Next.js frontend (pages)
+├── components/             # React components
+├── lib/                    # Frontend utilities
+├── public/                 # Static assets
+├── styles/                 # CSS
+├── src/artist_os/          # Python backend
+│   ├── main.py             # FastAPI application
+│   ├── config.py           # Configuration management
+│   ├── routers/            # API endpoints
+│   └── rendering/          # Image rendering pipeline
+├── tests/                  # Python test suite
+├── spec/                   # Specifications and design docs
+├── docs/                   # Documentation
+├── notes/                  # Development notes
+├── package.json            # Frontend deps (pnpm)
+├── pnpm-lock.yaml          # Frontend lockfile
+├── pyproject.toml          # Backend deps (uv)
+└── uv.lock                 # Backend lockfile
 ```
 
 ## Quick Start
 
-### Prerequisites
+### Frontend (Next.js)
 
-- Python 3.11+
-- [uv](https://docs.astral.sh/uv/) (fast Python package manager)
+**Prerequisites:** Node.js 18+, pnpm
 
-### Installation
+```bash
+# Install dependencies
+pnpm install
+
+# Run development server
+pnpm dev
+```
+
+The frontend will be available at http://localhost:3000
+
+**Live deployment:** [vercel.com/senik/v0-artist-os-reimagined](https://vercel.com/senik/v0-artist-os-reimagined)
+
+### Backend (Python FastAPI)
+
+**Prerequisites:** Python 3.11+, [uv](https://docs.astral.sh/uv/)
 
 ```bash
 # Install uv (if not already installed)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Clone the repository
-git clone <repo-url>
-cd artist-os
-
-# Install dependencies (creates .venv automatically)
+# Install dependencies
 uv sync --all-extras
-```
 
-### Running the Server
-
-```bash
-# Development mode with auto-reload
+# Run development server
 uv run uvicorn artist_os.main:app --reload --host 0.0.0.0 --port 8080
 
 # Or use the CLI entry point
 uv run artist-os
 ```
 
-The server will be available at http://localhost:8080
+The backend API will be available at http://localhost:8080
 
-### API Documentation
-
-Once running, visit:
+**API Documentation:**
 - Swagger UI: http://localhost:8080/docs
 - ReDoc: http://localhost:8080/redoc
 
 ## Development
 
-### Running Tests
+### Running Tests (Backend)
 
 ```bash
 # Run all tests
@@ -186,7 +189,7 @@ curl "http://localhost:8080/sync/status"
 
 ## Configuration
 
-Configuration via environment variables (prefix: `ARTIST_OS_`):
+Backend configuration via environment variables (prefix: `ARTIST_OS_`):
 
 | Variable | Default | Description |
 |----------|---------|-------------|

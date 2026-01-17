@@ -26,6 +26,13 @@ ENV/
 env/
 .venv/
 
+# Node.js
+node_modules/
+
+# Next.js
+.next/
+out/
+
 # IDE
 .idea/
 .vscode/
@@ -42,6 +49,8 @@ htmlcov/
 
 # Type checking
 .mypy_cache/
+*.tsbuildinfo
+next-env.d.ts
 
 # Build artifacts
 *.bmp
@@ -49,14 +58,27 @@ htmlcov/
 *.jpg
 !docs/**/*.png
 !docs/**/*.jpg
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.svg
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
 # Environment
 .env
 .env.local
+.env*.local
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel
 
 # Project specific
 artist-os-library/
