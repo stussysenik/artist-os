@@ -36,6 +36,8 @@ This monorepo contains:
 
 | Document | Description |
 |----------|-------------|
+| **[DOCS.md](DOCS.md)** | Find what you need in 5 minutes |
+| **[PROGRESS.md](PROGRESS.md)** | Current project status |
 | **[Quickstart](docs/QUICKSTART.md)** | Get running in 5 minutes |
 | **[Vision](docs/VISION.md)** | Why we're building this |
 | **[Architecture](docs/ARCHITECTURE.md)** | Technical deep dive |
